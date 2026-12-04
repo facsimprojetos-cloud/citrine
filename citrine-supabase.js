@@ -33,5 +33,7 @@
     for(const k of Object.keys(localStorage)){if(k.startsWith('ap_'))localStorage.removeItem(k);}
     location.reload();
   }
-  window.Citrine=Object.freeze({ready,call,logout});
+  async function access(action,email,perfil){const {data,error}=await client.rpc('citrine_access',{action,target_email:email??null,target_role:perfil??null});if(error)throw new Error(error.message);return data;}
+  async function createAccess(email,perfil,password){const {data,error}=await client.functions.invoke('citrine-access-create',{body:{email,perfil,password}});if(error){let msg=error.message;try{msg=(await error.context.json()).error||msg;}catch{}throw new Error(msg);}return data;}
+  window.Citrine=Object.freeze({ready,call,logout,access,createAccess});
 })();
