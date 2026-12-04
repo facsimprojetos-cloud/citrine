@@ -8,6 +8,7 @@
 <style>body:not(.citrine-authenticated){visibility:hidden}body:not(.citrine-authenticated)>[role="dialog"][aria-modal="true"]{visibility:visible}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./citrine-supabase.js"></script>
+<script src="./citrine-access.js"></script>
 <style>
   :root{
     --navy:#0f2e5c; --navy2:#173d75; --azul:#dbe8f8; --azul2:#eef4fc;
@@ -432,6 +433,7 @@
     <button data-view="kanban">Kanban</button>
     <button data-view="historico">Histórico</button>
     <button data-view="cadastros">Cadastros</button>
+    <button type="button" id="citrine-access-btn" hidden>Acessos</button>
     <button type="button" id="citrine-logout">Sair</button>
   </nav>
 </header>
@@ -1875,6 +1877,7 @@ $('#ap-salvar').onclick = async () => {
 (async function init(){
   await window.Citrine.ready();
   document.body.classList.add('citrine-authenticated');
+  window.mountCitrineAccess();
   $('#citrine-logout').onclick = async () => { if (Fila.itens.length) { toast('Aguarde o envio dos lançamentos pendentes antes de sair.',true); return; } await window.Citrine.logout(); };
   ['costureira','modelo','tamanho','cor'].forEach(k => combos[k] = criarCombo($('#c-' + k), resumo));
   montarConf();
